@@ -1,0 +1,11 @@
+runConfig:
+  minInstances: 0
+  maxInstances: 3
+
+env:
+  - variable: DRAGONFLY_FIREBASE_PROJECT_ID
+    value: dragonfly-development-0001
+  - variable: DRAGONFLY_FIREBASE_CLIENT_EMAIL
+    value: firebase-adminsdk-fbsvc@dragonfly-development-0001.iam.gserviceaccount.com
+  - variable: DRAGONFLY_FIREBASE_PRIVATE_KEY
+    secret: DRAGONFLY_FIREBASE_PRIVATE_KEY
