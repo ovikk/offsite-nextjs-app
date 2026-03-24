@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getUsers, getWorkspaces } from "@/lib/dragonfly-data";
 
 const BUILD_TIME = new Date().toISOString();
@@ -101,7 +102,14 @@ export default async function Home() {
               className="bg-gray-900 border border-gray-800 rounded-lg p-5"
             >
               <div className="flex items-start justify-between mb-2">
-                <h3 className="font-semibold text-lg">{ws.display_name}</h3>
+                <h3 className="font-semibold text-lg">
+                  <Link
+                    href={`/workspaces/${ws.id}`}
+                    className="hover:text-blue-400 transition-colors"
+                  >
+                    {ws.display_name}
+                  </Link>
+                </h3>
                 <span
                   className={`text-xs px-2 py-0.5 rounded ${
                     ws.is_discoverable
