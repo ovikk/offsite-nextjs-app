@@ -30,59 +30,44 @@ export default async function Home() {
             ({users.length})
           </span>
         </h2>
-        <div className="overflow-x-auto rounded-lg border border-gray-800">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-gray-900 text-gray-400 text-left">
-                <th className="px-4 py-3 font-medium">Name</th>
-                <th className="px-4 py-3 font-medium">Job Title</th>
-                <th className="px-4 py-3 font-medium">Role</th>
-                <th className="px-4 py-3 font-medium">Level</th>
-                <th className="px-4 py-3 font-medium">Company</th>
-                <th className="px-4 py-3 font-medium">Onboarded</th>
-                <th className="px-4 py-3 font-medium">Created</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-800">
-              {users.map((user) => (
-                <tr key={user.id} className="hover:bg-gray-900/50">
-                  <td className="px-4 py-3 font-medium">
-                    {user.first_name || user.last_name
-                      ? `${user.first_name ?? ""} ${user.last_name ?? ""}`.trim()
-                      : "—"}
-                  </td>
-                  <td className="px-4 py-3 text-gray-400">
-                    {user.job_title ?? "—"}
-                  </td>
-                  <td className="px-4 py-3 text-gray-400">
-                    {user.user_role_category ?? "—"}
-                  </td>
-                  <td className="px-4 py-3 text-gray-400">
-                    {user.user_role_level ?? "—"}
-                  </td>
-                  <td className="px-4 py-3 text-gray-400">
-                    {user.company_name ?? "—"}
-                  </td>
-                  <td className="px-4 py-3">
-                    <span
-                      className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${
-                        user.onboarding_complete
-                          ? "bg-green-900/50 text-green-400"
-                          : "bg-yellow-900/50 text-yellow-400"
-                      }`}
-                    >
-                      {user.onboarding_complete ? "Yes" : "No"}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 text-gray-500 text-xs">
-                    {user.created_at
-                      ? user.created_at.toLocaleDateString()
-                      : "—"}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          {users.map((user) => {
+            const name =
+              user.first_name || user.last_name
+                ? `${user.first_name ?? ""} ${user.last_name ?? ""}`.trim()
+                : "Unknown";
+            const initials = name
+              .split(" ")
+              .map((n) => n[0])
+              .join("")
+              .slice(0, 2)
+              .toUpperCase();
+
+            return (
+              <div
+                key={user.id}
+                className="bg-gray-900 border border-gray-800 rounded-lg p-4 flex items-start gap-3"
+              >
+                <div className="w-10 h-10 rounded-full bg-blue-900/50 text-blue-300 flex items-center justify-center text-sm font-bold shrink-0">
+                  {initials}
+                </div>
+                <div className="min-w-0">
+                  <p className="font-medium truncate">{name}</p>
+                  {user.job_title && (
+                    <p className="text-sm text-gray-400 truncate">
+                      {user.job_title}
+                    </p>
+                  )}
+                  <div className="flex items-center gap-2 mt-1 text-xs text-gray-500">
+                    {user.user_role_category && (
+                      <span>{user.user_role_category}</span>
+                    )}
+                    {user.company_name && <span>{user.company_name}</span>}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
