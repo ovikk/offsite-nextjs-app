@@ -10,8 +10,11 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-gray-950 text-gray-100 p-6 md:p-10">
+      <div className="bg-purple-900/60 border border-purple-500/40 rounded-lg px-4 py-2 mb-6 text-sm text-purple-200 font-medium">
+        DARK THEME PREVIEW BRANCH
+      </div>
       <header className="mb-10">
-        <h1 className="text-3xl font-bold tracking-tight">
+        <h1 className="text-3xl font-bold tracking-tight text-purple-100">
           Dragonfly Data Viewer
         </h1>
         <p className="text-gray-400 mt-1">
